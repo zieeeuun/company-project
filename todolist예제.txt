@@ -1,0 +1,16 @@
+데이터정의
+todo 텍스트박스에 사용자가 입력하는 내용을 받기위한 data 
+todolist 추가한 todo 들의 목록, todo 한 건은 다음과 같음
+id 고유키, 여기서는 timestamp를 이용
+todo 내용 
+complete완료 여부true/false
+
+메서드 정의 
+addTodo 텍스트박스에 할 일을 입력하고 엔터를 누르거나 추가 버튼을 누른 경우 todolist에 새로운 todo를 추가 
+deletetodo 삭제 버튼을 클릭하면 해당 Id의 할일을 찾아서 삭제 
+toggleCompleted 할일 한 건을 클리갛면 해당 iddml completed 값을 토글 
+
+템플릿 작성 
+스크립트 data와 템플릿 간의 바인딩 
+데이터 바인딩, 이벤트 바인딩, 스타일 바인딩 
+

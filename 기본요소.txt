@@ -1,0 +1,32 @@
+반응형 이미지
+.image-fluid 
+부모의 크기에 맞게 자동 조정
+max-width: 100%; height: auto;
+<img src="photo.jpg" class="image-fluid" alt="Cinque Terre">
+
+alert
+.alert 
+메시지 출력 영역
+상황별 색상 배정 가능 
+.alert-success, .alert-info, .alert-warning, .alert-danger, .alert-primary, .alert-secondary, .alert-light, .alert-dark
+<div class="alert alert-success">
+<strong>Success!</strong> Indicates a successful or positive action.
+</div>
+.alert-link
+alert영역에 링크 표시
+
+.btn 버튼 모양 
+<input> <a> <button> 태그에 적용 가능
+.btn-*
+상황 색상 지정 가능 
+outline button 
+btn-outline-* 
+
+button크기 
+btn-lg, btn-sm
+ex. btn-primary btn-sm <-like that 
+sm md lg xl xxl default
+
+.badge- color
+ex. badge bg-primary, bg-dark..
+ex.badge rounded-pill bg-primary

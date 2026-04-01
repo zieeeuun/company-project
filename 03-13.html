@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        <select id="regions">
+            <option disabled="disabled" selected>지역 선택</option> <!--what does it mean disabled? 답: 지역 선택이라는 옵션은 보여주되 클릭은 안먹히도록 만들어라는 뜻.-->
+            <option v-for="(val,key) in regions" :value="key">{{val}}</option>
+        </select>
+    </div>
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+        let vm = Vue.createApp({
+            name:"app",
+            data() {
+                return { 
+                    regions: { //why this binding is { }, not [ ]?
+                        A: 'Asia',
+                        B: 'America',
+                        C: 'Europe',
+                        D: 'Africa',
+                        E: 'Oceania'
+                    }
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

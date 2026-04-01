@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        이름: <input type="text" v-model.trim="name" placeholder="영문 두 글자 이상을 입력하세요"/><br/> <!--what is trim? and what trims role in this code?-->
+        <ul>
+            <li v-for="c in contacts">{{c.name}} : {{c.tel}}</li>
+        </ul>
+        <div v-show="isLoading">검색중...</div>
+    </div>
+    <script type="text/javascript" src="https://unpkg.com/vue"></script>
+    <script type="text/javascript" src="https://unpkg.com/axios"></script> <!--it charge of http telecommunication between browser and server  -->
+    <script type="text/javascript" src="https://unpkg.com/lodash"></script> <!--만능 도구함 편의 기능(함수)제공을 주로 한다-->
+    <script type="text/javascript">
+        const BASEURL = "https://contactsvc.bmaster.kro.kr"; // what is BASEURL?
+        var vm = Vue.createApp({ //why use var not let ?
+            name: "app",
+            data() {
+                return { name: "", contacts: [], isLoading:false};
+            },
+            watch: {
+                name(current) {
+                    if (current.length >=2) {
+                        this.fetchContacts();
+                    } else {
+                        this.contacts = [];
+                    }
+                },
+            },
+            methods: {
+                fetchContacts: _.debounce(function () { //타자를 다 칠때까지 기다렸다가 동작의 끝을 감지하면, 그때부터 검색 시작(매우 효율적이다)
+                    this.isLoading = true;
+                    axios.get(BASEURL + `/contacts_long/search/${this.name}`).then((response)=> {
+                        this.isLoading = false;
+                        this.contacts = response.data;
+                    });
+                }, 300),
+            },
+        }).mount("#app");
+    </script>
+</body>
+</html>

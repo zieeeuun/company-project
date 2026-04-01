@@ -1,0 +1,42 @@
+컴포넌트 분할 기준 
+한 번에 변경되는 데이터를 렌더링하는 UI 단위로 컴포넌트를 분할 
+->변경된 데이터만 다시 렌더링  
+하나의 컴포넌트 -blog 
+세분화된 컴포넌트 -blog -a -b -bitem ...
+
+데이터 관리 
+화면 단위의 데이터와 메서드 기능을 상위 컴포넌트에 집중 
+[관리해야 할 데이터]
+{
+    todoList: [
+        {id: 1, todo:"riding a bicycle, completed: false"},
+        {id: 2, todo:"go on a picnic wiht daugther, completed: true"};
+        {id: 3, todo:"pet cafe in sunday, completed: true"},
+        {id: 4, todo:"write a book named vue, completed: false"},
+    ]
+}
+methods
+methods list 
+-addTodo(todo)
+-deleteTodo(id)
+-toggleCompleted(id)
+[수신 이벤트 목록]
+-add-todo 
+delete-todo 
+toggle-completed 
+
+component
+app component 
+data: todoList 
+methods: addTodo, deleteTodo, toggleCompleted
+add-todo delete-todo toggle-completed 
+InputTodo 
+data: todo 
+add-todo 
+TodoList 
+props: todoList 
+delete-todo toggle-completed 
+delete-todo toggle-completed
+TodoListItem 
+props: todoItem 
+delete-todo, toggle-completed 

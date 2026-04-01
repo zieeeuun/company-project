@@ -1,0 +1,123 @@
+단일 파일 컴포넌트 single file component
+컴포넌트 하나를 .vue 파일 하나에 작성 
+한 파일에 컴포넌트 구성을 위해 템플릿 스크립트 스타일을 모두 포함 
+컴포넌트 단위로 관심사를 분리 
+파일 확장자는 .vue 
+
+bundling 번들링
+여러 모듈을 묶어서 하나 또는 몇 개의 모듈 파일로 만드는 과정 
+webpack, vite etc..
+vite 기반의 도구 
+npm init vue
+vite 기반으로 프로젝트 구성 
+프로젝트 구성을 위한 몇가지 질문에 답변해야 함. 
+
+패키지 설치
+cd <프로젝트>
+npm install 
+
+프로젝트 관리 명령어 
+빌드 명령어 npm run build
+개발 서버 시작 명령어 npm run dev 
+미리보기 명령어 npm run preview 
+
+기동 
+npm run dev 
+test-vue-app@0.0.0 dev 
+vite 
+
+->Local: http://localhost:5173/
+->Network: use--host to expose
+->press h + enter to show help 
+
+프로젝트 설정 도구 
+모듈 경로 표기법 설정 
+@기호를 src 폴더로 인식시켜 절대 경로 사용 
+vite.config.js 에서 설정 
+vscode에서 @기호 인식시키기 
+jsconfig.json 에서 설정 
+
+속성의 유효성 검증 
+속성에 대한 엄격한 유효성 검증 필요시 
+-> 배열이 아닌 객체 형태로 속성을 정의
+export default {
+    props: {
+        속성명: 타입명,
+        속성명: 타입명, 
+        속성명: {
+            타입: 타입명,
+            required: [true/false, 기본값: false],
+            dafault: [기본값 또는 기본값을 리턴하는 함수, 기본값:undefined]
+        },
+        ........
+    }
+}
+
+속성의 유효성 검증 
+type에 생성자 함수 지정 
+String Number Boolean Array Object Date Function Symbol 
+
+사용자 정의 이벤트를 이용한 정보 전달 
+이벤트 - 자식 컴포넌트가 부모 컴포넌트에게 정보를 전달하는 방법 
+
+자식 컴포넌트가 이벤트를 발신 emit events 
+컴포넌트 인스턴스의 $emit() 메서드 이용 
+$emit('이벤트명',[값])
+부모 컴포넌트는 v-on 디렉티브로 이벤트 수신 
+
+자식 컴포넌트에서 
+this.$emit('event-name', eventArgs1, eventArgs2...)
+부모 컴포넌트에서 
+<child-component @event-name="handlerMethod"/>
+
+methods: {
+    handlerMethod(eventArgs1, eventArgs2, ...) {
+        //전달받은 arguement 로 처리할 코드 작성 
+    }
+}
+
+TodoListItem
+$emil('toggleCompleted',{id:1001})
+TodoList 
+@toggleCompleted="$emit('toggleCompleted', $event)"
+App 
+@toggleCompleted="toggleCompletedHandler" 
+
+이벤트 유효성 검증 
+emits 옵션 등록 
+발신하는 이벤트에 대한 유효성 검사를 수행 
+const Component = {
+    ....
+    emits: ["event name1", "event name2"]<-지정한 이벤트 이외의 이벤트 발생 시 경고 출력
+    .....
+}
+const Component = {
+    ...
+    emits: {
+        event name: (e)=> { <-이벤트 인자에 대한 검증 
+            //true가 리턴되면 유효
+            //false 가 리턴되면 유효하지 않음(경고 출력)
+        },
+        //유효성 검사 하지 않음
+        이벤트명2: null,
+        .....
+    },
+    ......
+}
+
+이벤트 에미터 사용 
+부모-자식-손자와 같은 많은 계층에서 이벤트 전달은 매우 힘듦
+하나의 공유 이벤트 에미터 event emitter 를 만들어 특정 컴포넌트에게 이벤트를 전송 
+
+emitter - app, todolist, todolistitem 
+emitter.emit('toggle', {id: 1}) - emitter.on('toggle',toggleHandler)
+emitter - sibling 1,2
+emitter.emit('event1', args) emitter.on('event1', handler)
+
+event emitter 
+mitt package libry use 
+https://github.com/developit/mitt 
+install 
+npm init-- save mitt 
+main.js 에서 생성 후 전역 속성 globalProperties.emitter 에 등록 
+

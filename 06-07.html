@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        .buttonColor {
+            background-color: yellow;
+            color: grey;
+        }
+        .buttonLayout {
+            width: 120px;
+            text-align: center;
+        }
+        .staticBorder {
+            border: aqua dashed 2px;
+        }
+    </style>
+    <div id="app">
+        <input type="checkbox" v-model="isMyLayout"/>레이아웃 적용 여부 <br/>
+        <button class="staticBorder" :class="[myColor, isMyLayout? myLayout: '']">
+            button <!--explain about that whole part-->
+        </button>
+    </div>
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+        let vm = Vue.createApp({
+            name: "app",
+            data() {
+                return {
+                    myColor: 'buttonColor',
+                    myLayout: 'buttonLayout',
+                    isMyLayout: false,
+                };
+            },
+        }).mount("#app");
+    </script>
+</body>
+</html>

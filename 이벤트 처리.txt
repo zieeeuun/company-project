@@ -1,0 +1,104 @@
+인라인 이벤트
+v-on 디렉티브로 설정
+형식 v-on:[event name]="표현식" 
+단축표현
+@[event name]="표현식"
+이벤트 객체가 필요한 경우
+@click="test($event)"
+
+이벤트 핸들러 메서드 
+vue인스턴스의 method 속성에 정의한 함수를 이벤트 처리 함수로 연결
+
+이벤트 객체
+주요 공통 속성 
+target 이벤트가 발생한 html 요소
+currentTarget 이벤트 리스너가 이벤트를 발생시키는 html 요소
+path 배열값, 이벤트 발생 html 요소로부터 document window 객체까지 거슬러 올라가는 경로
+bubbles 현재의 이벤트가 버블링을 일으키는 이벤트인지 여부 
+cancelable 기본 이벤트의 실행 취소를 할 수 있는지 여부
+defaultPrevented 기본 이벤트의 실행이 금지되어 있는지 여부 
+eventPhase 이벤트의 흐름 단계
+포착 capture_phase 이벤트 발생 at target 버블링 bubbling_phase 
+srcElement  ie에서 사용되던 속성, target 과 동일한 속성 
+
+이벤트 객체 
+키코드 이벤트 관련 속성 
+altKey alt키가 눌러졌는지 여부 
+shiftKey shift 키가 눌러졌는지 여부
+ctrlKey ctrl 키가 눌러졌는지 여부 
+metaKey window key command key 가 눌러졌는지 여부 
+key 이벤트에 의해 나타나는 키의 값(대소문자 구분)
+code 이벤트를 발생시키는 키의 코드값 a를 눌렀을 때 KeyA, Shift 키를 눌렀을 때 shift 
+keycode 이벤트를 발생시킨 키보드의 고유 키코드 (대소문자 구분 안함)
+charCode keypress 이벤트가 발생될 때 unicode
+
+이벤트 객체 
+마우스 이벤트 관련 속성 
+altKey shiftKey ctrlKey metaKey 키보드 이벤트 속성과 동일 
+button 이벤트를 발생시킨 마우스 버튼 0 마우스 왼쪽버튼, 1마우스휠 2마우스 오른쪽 버튼 
+buttons 마우스 이벤트가 발생한 후 눌러져 있는 마우스 버튼의 값. 아래 갑의 조합 
+1 마우스 왼쪽 2마우스 오른쪽 3마우스 휠 
+clientX clientY 뷰포트 영역상의 좌표, 스크롤되도 좌표값은 영향받지 않음
+layerX layerY html 요소 영역상에서의 좌표 (without ie browser)
+offsetX offsetY html요소 영역상에서의 좌표 (ie browser)
+pageX pageY html 문서 영역상의 좌표 
+screenX screenY 모니터 화면 영역상의 좌표 
+
+이벤트 객체의 주요 메서드 
+preventDefault() 기본 이벤트의 자동실행을 금지 시킴 
+stopPropogation() 이벤트의 전파를 중단시킴 
+
+기본 이벤트 default event 
+html 문서나 요소에 어떤 기능을 실행하도록 이미 정의되어 있는 이벤트 
+대표적인 기본 이벤트 
+<a> 클릭했을 떄 href 특성의 경로로 페이지를 이동 
+브라우저 화면에서 마우스 오른쪽 클릭시 => 컨텍스트 메뉴 출력
+form 요소 내부의 submit버튼 클릭-> 서버로 전송 
+input type=text.../ 에서 키보드 입력시=> 문자가 텍스트 박스에 나타남 
+기본 이벤트의 실행 막가
+event.preventDefault() 
+
+수식어를 통한 기본 이벤트 차단 
+@이벤트.prevent 
+해당 이벤트를 차단. event.preventDefault() 호출 효과 
+
+이벤트 전파의 3단계 
+1포착 capturing 2발생 raising 3버블링 bubbling 
+
+이벤트 전파와 버블링
+버블링의 차단 
+event.stopPropagation() 호출
+관련 수식어
+.stop 이벤트 전파 중단 event.stopPropagation() 호출과 동일
+.capture capturing phase 단계에서만 이벤트 발생 
+.self rising phase 단계일 떄만 이벤트 발생 
+
+once 수식어 
+모든 이벤트에 연결가능 
+한 번만 이벤트를 발생시키고 이벤트 연결을 해제 
+
+이벤트 수식어
+키코드 관련 이벤트 수식어 
+키 관련 수식어 
+up down left right 
+enter esc 
+space tab delete 
+ctrl alt shift meta 
+@이벤트.enter="..."
+엔터를 쳤을 때 이벤트 핸들러 호출 
+@keyup.ctrl.enter="..."
+ctrl + enter 조합 시 이벤트 핸들러 호출 
+@keyup.ctrl.c="..." 
+ctrl + c 조합 
+
+마우스 관련 수식어 
+left right middle 마우스 버튼 
+키 관련 수식어 사용 가능 
+
+exact 수식어 
+다른 수식어와 조합해 이벤트를 등록할 때 
+정확하게 일치하는 조합으로 이벤트가 일어나야 핸들러가 실행되도록 설정 
+<button @click.exact = "num=num + 1" 
+@click.ctrl.exact = "num = num+10" 
+@click.ctrl.alt.exact = "num = num+100"
+

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #list {
+        width: 600px;
+        border: 1px solid black;
+        border-collapse: collapse;
+      }
+      #list td,
+      #list th {
+        border: 1px solid black;
+        text-align: center;
+      }
+      #list > thead > tr {
+        color: whitesmoke;
+        background-color: coral;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <table id="list">
+        <thead>
+          <tr>
+            <th>번호</th>
+            <th>이름</th>
+            <th>전화번호</th>
+          </tr>
+        </thead>
+        <tbody id="contacts">
+          <template v-for="(contact, index) in contacts" :key="contact.no">
+            <!--what does it mean?-->
+            <tr>
+              <td>{{contact.no}}</td>
+              <td>{{contact.name}}</td>
+              <td>{{contact.tel}}</td>
+            </tr>
+            <tr class="divider" v-if="index % 4 === 3">
+              <!--what does it mean? 4칸마다 줄나눔 명령-->
+              <td colspan="3"></td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+      let vm = Vue.createApp({
+        name: 'app',
+        data() {
+          return {
+            pageno: 1, //what does it mean?
+            pageSize: 4, //what does it mean? 페이지 양식 작성하는 부분
+            totalcount: 100, //what does it mean?
+            contacts: [
+              { no: 1011, name: 'jin', tel: '010-3464-3577' },
+              { no: 1012, name: 'rm', tel: '010-2456-2466' },
+              { no: 1013, name: 'v', tel: '010-4678-4686' },
+              { no: 1014, name: 'sugar', tel: '010-4256-2568' },
+              { no: 1015, name: 'jungkook', tel: '010-2473-1686' },
+              { no: 1016, name: 'jimin', tel: '010-9764-2456' },
+              { no: 1017, name: 'jhope', tel: '010-4632-6774' },
+              { no: 1018, name: 'jieun', tel: '010-3632-6446'}
+            ],
+          };
+        },
+      }).mount('#app');
+    </script>
+  </body>
+</html>

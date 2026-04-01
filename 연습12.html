@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        /* 내부함수 프로그램 개발 시 일어나는 네임 충돌을 막는 방법
+        내부 함수는 함수 내부에 선언가능
+        function 의부함수 () { function 내부함수1( ) { 함수코드 } function 내부함수2 ( ) { 함수코드 } 함수코드}
+        내부함수 이용으로 함수 충돌을 막는 법 - 내부 함수 사용 시 내부 함수 우선
+        function pythagoras(width, height) { function square(x) { return x * x; } 
+        return Math.sqrt(square(width) + square(height)); }
+        외부에서는 내부 함수를 호출할 수 없음. */ 
+    </script>
+    <!--<style>
+        .opening {
+            background-color: red;
+        }
+    </style>-->
+</head>
+<body>
+    <!--<script>
+        function add(a,b) {
+            return a + b;
+        }
+        function sum(n) {
+            var s = 0;
+            for ( var i =0; i<= n; i++) {
+                s = add(s,i);
+            }
+            return s;
+        }
+        console.log("1~100= "+ sum(100));
+    </script>
+    <script>
+        function sum(n) {
+            function add(a,b) {
+                return a + b;
+            }
+            var s = 0;
+            for (var i =0; i <=n; i++) {
+                s= add(s,i);
+            }
+            return s;
+        }
+        console.log("1~10= "+ sum(100));
+        console.log("2+3 =" +add(2+3)); // error point
+    </script>
+    <script>
+        function outer() {
+            var outvalue =5678;
+
+            function inner() {
+                var invalue = 1234;
+                console.log("outvalue = "+ outvalue);
+            }
+            inner();
+            console.log("invalue = "+ invalue); //에러포인트 이미 inner를 나왔는데 inner값을 구하는 건 불가하다.
+        }
+        outer();
+        /* 익명함수 이름을 가지지 않는 함수 - 변수에 익명 함수에 대한 참조를 저장하여 사용
+        function(인수목록){ 본체}
+        함수호출 함수 참조(함수명) 뒤에 괄호표기후 코드를 실행
+        var fn= function() { console.log('hello javascript')}
+        console.log(fn);
+        fn();
+    </script>
+    <script>
+        var add = function(a, b) {
+            return a+b;
+        };
+        console.log("2 + 3 = " + add(2,3));
+    </script>
+    <script>
+        console.log("2+3 = "+ add1(2,3));
+        console.log("4+5 = "+ add2(4,5));
+
+        function add1(a,b) { return a+ b; }
+        var add2 = function(a,b) {return a+ b};
+    </script>
+    <script>
+        console.log("2+3 = "+ function(a,b){ return a+b;}(2,3));
+        /*var add = function(a,b) { return a+b; }
+        var plus = add;
+        console.log("2+3 = " + plus(2,3));
+        함수를 매개변수로 전달하기 - 함수적 프로그래밍 */ 
+    </script>
+    <script>
+        var add = function(a,b) {
+            return a+ b;
+        }
+        var multi = function(a,b) {
+            return a * b;
+        }
+        function calc(a,b,f) {
+            return f(a, b);
+        }
+        console.log("2 + 3 = " + calc(2, 3, add));
+        console.log(" 2 + 3 = " + calc(2, 3, multi));
+        //함수를 리턴하는 함수, 함수를 리턴하는 함수의 사용은 클로저 때문임.
+    </script>
+    <script>
+        function outer() {
+            return function() {
+                console.log('hello function..!');
+            };
+        }
+        outer()();
+        var fn = outer();
+        fn();
+    </script>
+    <script>
+        /* closer 지역 변수의 유효 범위
+        function test(name) {
+        var output = 'Hello' + name + '...!'; }
+        console.log(output)
+        함수 안의 지역변수는 함수 외부에서 사용 불가능
+        지역 변수는 함수 실행 시 생성되고 종료 시 사라짐
+        closer 특징: 규칙 위반 가능
+
+        function test(name) {
+        var output = 'Hello' + name + '..!';
+        return function() {
+        console.log(output) } }
+        test('javascript' )();
+        지역변수를 남겨두는 현상, test() 함수로 생성된 공간, 리턴된 함수 자체, 살아남은 지역 변수 output(반드시 리턴된 클로저 함수 사용)
+    </script>
+    <script>
+        //클로저 정의
+        function test(name) {
+            var output = 'Hello' + name + '..!';
+            return function () {
+                console.log(output)
+            }
+        }
+        var test1 = test('Node');
+        var test2 = test('Javascript');
+        test1();
+        test2();
+    </script>
+    <script>
+        function outer() {
+            let value = 1234;
+            function inner() {
+                document.write("value = " + value + "<br>");
+            }
+            return inner;
+        }
+        let outin = outer();
+        outin();
+    </script>
+    <script>
+        function outer() {
+            var value = 1234;
+            function inner() {
+                console.log("value = "+ value);
+            }
+            inner();
+        }
+        outer();
+    </script>
+    <script>
+        function outer() {
+            var value = 7890;
+            return value;
+        }
+        var result = outer();
+        console.log("value = " + result);
+    </script>
+    <script>
+        function outer() {
+            var value = 3456;
+            function inner() {
+                console.log("value = " + value);
+            }
+            return inner;
+        }
+        var outin = outer();
+        outin();
+    </script>
+    <script>
+        function outcount() {
+            var count = 0;
+            setInterval(function() {
+                count++;
+                console.log(count + "초 지났습니다.");
+            }, 1000);
+        }
+        outcount();
+        /*function outer() {
+            let value;
+            이벤트 등록(function() {
+                value사용;
+            });
+        } */
+    </script>
+    <script>
+        /*재귀호출- 자기 자신을 호출하는 함수
+        callee arguments의 속성
+        해당 함수를 호출한 함수에 대한 참조, 익명함수의 재귀호출에 사용 함수의 이름이 없으므로 함수명으로 호출불가 */ 
+        function fact(n) {
+            if (n ==1) {
+                return 1;
+            } else {
+                return n * fact(n-1);
+            }
+        }
+        console.log("5! = "+ fact(5));
+    </script>
+    <script>
+        console.log("5! = "+ function(n){
+            if(n==1) {
+                return 1;
+            }else {
+                return n * arguments.callee(n-1);
+            }
+        }(5));
+    </script>
+    <script>
+        //normal function
+        const greeting1 = function(name) {
+            return 'hello' + name;
+        }
+    </script>
+    <script>
+        //화살표 함수
+        const greeting2 = (name) => {
+            return 'hello' + name;
+        }
+        const greeting3 = name => {
+            return 'hello' + name;
+        }
+        const greeting4 = () => 'hello';
+    </script>
+    <script>
+        const greeting1 = function(name) {
+            return 'hello ' + name;
+        };
+        console.log(greeting1('hong'));
+
+        const greeting2 = (name) => {
+            return 'hello ' + name;
+        };
+        console.log(greeting2('kim'));
+
+        const greeting3 = (name) => {
+            return 'hello ' + name;
+        };
+        console.log(greeting3('park'));
+
+        const greeting4 = () => 'hello';
+        console.log(greeting4());
+        /* 암시적 반환
+        return 키워드 생략, 1줄 함수인 경우 해당 표현식의 값을 자동으로 리턴
+        const greeting1 = (name) =>'hello' + name;
+        const greeting2 = (name) =>`hello ${name}`;
+        객체 리터럴의 암시적 반환, 객체리터럴을 ()로 감싸야 함
+        const race = '100m dash';
+        const runners = ['Usain Bolt', 'Justin Gatlin', 'Asafa Powell'];
+        const results = runners.map((runner, i)=>({name: runner, race, place: i +1}));
+        console.log(results);
+    </script>
+    <script>
+        const greeting1 = (name) => 'hello' + name;
+        console.log('hong');
+
+        const greeting2 = (name) => 'hello' + name;
+        console.log('kim');
+
+        const race = '100m dash';
+        const runners = ['Usain Bolt', 'Justin Gatlin', 'Asafa Powell'];
+        const results = runners.map((runner, i)=> ({
+            name: runner,
+            race,
+            place: i + 1,
+        }));
+        console.log(results);
+    </script>
+    <script>
+        /* 화살표 함수는 익명 함수
+        참조할 이름이 필요하다면 함수를 변수에 할당하여 사용 */ 
+        const greeting = (name) =>`hello ${name}`;
+        greeting('Tom');
+        /* 일반 함수 내의 this. 해당 함수를 호출한 객체, 또는 call() apply()를 이용하여 임의의 객체로 설정 가능
+        화살표 함수 내의 this. 상위 스코프에서 상속
+    </script>
+    <div class="box opening">This is a box</div>
+    <script>
+        const box = document.querySelector('.box');
+        box.addEventListener('click', function(){
+            console.log(this);
+            this.classList.toggle('opening');
+            setTimeout(function(){
+                console.log(this);
+                this.classList.toggle('opening');
+            }, 500);
+        });
+    </script>
+    <div class="box">Click!</div>
+    <script>
+        const box = document.querySelector('.box');
+        box.addEventListener('click', function(){
+            console.log(this);
+            this.classList.toggle('opening');
+            setTimeout(()=> {
+                console.log(this);
+                this.classList.toggle('opening');
+            }, 500);
+        });
+        /*화살표 함수를 피해야 하는 경우
+        top-level에서 사용하는 경우 this는 윈도우 또는 글로벌의 객체가 됨
+        객체 리터럴의 메서드 정의에서 사용하는 경우*/ 
+    </script>
+    <button>Confirm</button>
+    <script>
+        const button = document.querySelector('button');
+        button.addEventListener('click', ()=> {
+            console.log(this);
+            this.classList.toggle('on');
+        });
+    </script>-->
+    <script>
+        const person1 = {
+            age: 10,
+            grow: function() {
+                this.age++;
+                console.log(this.age);
+            },
+        };
+        person1.grow();
+
+        const person2 = {
+            age: 10,
+            grow: () => {
+                this.age++;
+                console.log(this.age);
+            },
+        };
+        person2.grow();
+        /* arguments 
+        일반함수 해당 함수에 전달된 인수의 값을 가지는 유사 배열 객체
+        화살표함수 브라우저에서는 arguments가 없음
+        node에서는 실행정보를 가지는 전역 객체가 됨
+        동일한 효과를 가지려면 ... 나머지 연산자로 처리 */ 
+    </script>
+</body>
+</html>

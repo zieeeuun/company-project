@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script type="test/javascript">
+        var ts = new Date().getTime();
+
+        var vm = Vue.createApp({
+            name: "app",
+            data() {
+                return {
+                    todo: "",
+                    todolist: [
+                    {id: ts, todo: "자전거 타기", completed:false},
+                    {id: ts, todo: "딸과 공원 산책", completed: false},
+                    {id: ts, todo: "일요일 애견 카페", completed: false},
+                    {id: ts, todo: "Vue 원고 집필", completed: false},
+                    ],
+                };
+            },
+            methods: {
+                addTodo() {
+                    if (this.todo.length >=2) {
+                        this.todolist.push({id: newDate().getTime(), todo: this.todo, completed: false});
+                        this.todo = "",
+                    }
+                },
+                deleteTodo(id) {
+                    let index = this.todolist.findIndex((item)=> id === item.id);
+                    this.todolsit.splice(index, 1);
+                },
+                toggleCompleted(id) {
+                    let index = this.todolist.findIndex((item)=> id === item.id);
+                    this.todolist[index].completed = !this.todolist[index].completed;
+                },
+            },
+        }).mount("#app");
+    </script>
+</body>
+</html>
